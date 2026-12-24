@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle">
+  <channel>
+    <title>Valet</title>
+    <link>https://github.com/rohannbansal/valet</link>
+    <description>Valet updates</description>
+    <language>en</language>
+    <item>
+      <title>Version 0.1.0</title>
+      <pubDate>Thu, 24 Dec 2026 23:23:45 +0000</pubDate>
+      <sparkle:version>1</sparkle:version>
+      <sparkle:shortVersionString>0.1.0</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+      <description><![CDATA[
+<h3>Valet 0.1.0</h3>
+<p>Valet is a Mac menu bar assistant that runs on your own Claude Code and stays on your Mac. It keeps your tasks and ideas, tidies folders you allow, finds files and writes a short brief each morning. It has no account and no server.</p>
+<h3>Requirements</h3>
+<ul>
+<li>macOS 26</li>
+<li>[Claude Code](https://claude.com/claude-code) installed and signed in, with your own Claude plan</li>
+</ul>
+<h3>Install</h3>
+<p>1. Download the DMG below, open it and drag Valet to Applications.</p>
+<p>2. Open Valet. macOS blocks it the first time, because Valet is not notarised. Go to System Settings, Privacy &amp; Security, scroll down and click Open Anyway.</p>
+<p>Valet checks for updates once a day and installs them on its own when it is idle. Updates are signed, and Valet refuses any that are not.</p>
+<h3>Experimental</h3>
+<p>Overnight jobs and Work (small code changes in a git project) work, but they are the newest parts. Code changes happen on their own branch in their own copy of your project. Valet never pushes and never runs your tests. You review and merge.</p>
+<h3>Known notes</h3>
+<ul>
+<li>Keep Valet in Applications. If it runs from Desktop, Documents or Downloads, macOS asks for folder access when an update installs, and the update waits until you allow it.</li>
+</ul>
+<ul>
+<li>Valet is ad hoc signed, so macOS may ask again for folders, Calendar, notifications or Full Disk Access after an update.</li>
+<li>Ad hoc builds have no App Group, so the widgets share data through a folder in your home folder instead. Ticks queued in the widget by a differently signed build are not seen by the ad hoc build, so tick anything pending before moving between them.</li>
+<li>Valet is not sandboxed. It only touches folders you allow, but macOS does not enforce that for it.</li>
+</ul>
+<h3>Privacy</h3>
+<p>No accounts, no servers, no analytics. Everything Valet stores stays on your Mac. Text that a job needs goes to Claude through your own Claude Code, and the only other network use is a once-a-day update check on GitHub. See [What leaves your Mac](https://github.com/rohannbansal/valet/blob/main/docs/privacy.md).</p>
+<h3>Licence</h3>
+<p>MIT.</p>
+      ]]></description>
+      <enclosure url="https://github.com/rohannbansal/valet/releases/download/v0.1.0/Valet-0.1.0.dmg" type="application/octet-stream" sparkle:edSignature="oAKhsHyeD6W6lg0rns4k38H+rlwbF+lmLbbi4v1t+S4Rjg9v6nMWjpMC3zWTg0qRHDwSgI4t3KXstpbTxMIkDg==" length="20746013"/>
+    </item>
+  </channel>
+</rss>
