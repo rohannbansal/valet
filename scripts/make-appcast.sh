@@ -32,7 +32,7 @@ attrs="$("$bin/sign_update" --account valet "$dmg")"
 url="$base/Valet-$version.dmg"
 date="$(LC_ALL=C date -u +"%a, %d %b %Y %H:%M:%S +0000")"
 esc() { sed -e 's/&/\&amp;/g' -e 's/</\&lt;/g' -e 's/>/\&gt;/g'; }
-# Release notes: the markdown as HTML. Uses Python's markdown module when there is one, else paragraphs and lists.
+# Release notes: the markdown as HTML. Uses Python's markdown module when there is one, else paragraphs, headings, lists, **bold** and [links](url).
 html="$(python3 -I - "$notes" <<'PY'
 import sys, html
 text = open(sys.argv[1], encoding="utf-8").read()
@@ -40,16 +40,21 @@ try:
     import markdown
     print(markdown.markdown(text))
 except ImportError:
+    import re
+    def inline(t):
+        t = html.escape(t)
+        t = re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", r'<a href="\2">\1</a>', t)
+        return re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", t)
     out, in_list = [], False
     for line in text.splitlines():
         s = line.strip()
         if s.startswith(("- ", "* ")):
             if not in_list: out.append("<ul>"); in_list = True
-            out.append("<li>%s</li>" % html.escape(s[2:]))
+            out.append("<li>%s</li>" % inline(s[2:]))
             continue
         if in_list: out.append("</ul>"); in_list = False
-        if s.startswith("#"): out.append("<h3>%s</h3>" % html.escape(s.lstrip("# ")))
-        elif s: out.append("<p>%s</p>" % html.escape(s))
+        if s.startswith("#"): out.append("<h3>%s</h3>" % inline(s.lstrip("# ")))
+        elif s: out.append("<p>%s</p>" % inline(s))
     if in_list: out.append("</ul>")
     print("\n".join(out))
 PY

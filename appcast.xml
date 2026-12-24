@@ -7,7 +7,7 @@
     <language>en</language>
     <item>
       <title>Version 0.1.0</title>
-      <pubDate>Thu, 24 Dec 2026 23:23:45 +0000</pubDate>
+      <pubDate>Thu, 24 Dec 2026 23:31:47 +0000</pubDate>
       <sparkle:version>1</sparkle:version>
       <sparkle:shortVersionString>0.1.0</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
@@ -17,7 +17,7 @@
 <h3>Requirements</h3>
 <ul>
 <li>macOS 26</li>
-<li>[Claude Code](https://claude.com/claude-code) installed and signed in, with your own Claude plan</li>
+<li><a href="https://claude.com/claude-code">Claude Code</a> installed and signed in, with your own Claude plan</li>
 </ul>
 <h3>Install</h3>
 <p>1. Download the DMG below, open it and drag Valet to Applications.</p>
@@ -35,7 +35,7 @@
 <li>Valet is not sandboxed. It only touches folders you allow, but macOS does not enforce that for it.</li>
 </ul>
 <h3>Privacy</h3>
-<p>No accounts, no servers, no analytics. Everything Valet stores stays on your Mac. Text that a job needs goes to Claude through your own Claude Code, and the only other network use is a once-a-day update check on GitHub. See [What leaves your Mac](https://github.com/rohannbansal/valet/blob/main/docs/privacy.md).</p>
+<p>No accounts, no servers, no analytics. Everything Valet stores stays on your Mac. Text that a job needs goes to Claude through your own Claude Code, and the only other network use is a once-a-day update check on GitHub. See <a href="https://github.com/rohannbansal/valet/blob/main/docs/privacy.md">What leaves your Mac</a>.</p>
 <h3>Licence</h3>
 <p>MIT.</p>
       ]]></description>

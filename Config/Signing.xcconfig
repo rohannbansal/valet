@@ -1,9 +1,12 @@
 // The only place that names a signing team and a bundle ID prefix.
-// To build with your own, copy these lines into Config/Signing.local.xcconfig
-// (git-ignored) and change them there; the include at the end overrides the defaults.
-DEVELOPMENT_TEAM = 4DV654SNGM
+// The default has no team, so anyone can build: the app is signed to run locally and the widget falls back to a
+// folder in your home folder. To build with your own team, copy the lines you want to change into
+// Config/Signing.local.xcconfig (git-ignored; the include at the end overrides the defaults), for example:
+//   DEVELOPMENT_TEAM = YOURTEAMID
+//   VALET_APP_GROUP = $(DEVELOPMENT_TEAM).$(VALET_BUNDLE_PREFIX).valet
+DEVELOPMENT_TEAM =
 VALET_BUNDLE_PREFIX = io.github.rohannbansal
-// App Group id on macOS: <team ID>.<group name>.
-VALET_APP_GROUP = $(DEVELOPMENT_TEAM).$(VALET_BUNDLE_PREFIX).valet
+// App Group id on macOS: <team ID>.<group name>. Empty without a team (there is no valid group then).
+VALET_APP_GROUP =
 VALET_BUNDLE_ID = $(VALET_BUNDLE_PREFIX).valet
 #include? "Signing.local.xcconfig"
