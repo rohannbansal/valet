@@ -1,0 +1,11 @@
+{
+  "type": "object",
+  "properties": {
+    "summary": { "type": "string", "maxLength": 300 },
+    "changes": { "type": "array", "maxItems": 10, "items": { "type": "string", "maxLength": 160 } },
+    "doubts": { "type": "array", "maxItems": 5, "items": { "type": "string", "maxLength": 160 } },
+    "confidence": { "type": "string", "enum": ["high", "medium", "low"] }
+  },
+  "required": ["summary", "changes", "doubts", "confidence"],
+  "additionalProperties": false
+}

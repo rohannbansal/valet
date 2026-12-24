@@ -1,0 +1,25 @@
+{
+  "type": "object",
+  "properties": {
+    "summary": { "type": "string", "maxLength": 200 },
+    "operations": {
+      "type": "array",
+      "maxItems": 300,
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "integer" },
+          "action": { "type": "string", "enum": ["move", "trash", "leave"] },
+          "folder": { "type": "integer" },
+          "path": { "type": "string", "maxLength": 200 },
+          "reason": { "type": "string", "maxLength": 80 },
+          "confident": { "type": "boolean" }
+        },
+        "required": ["id", "action", "reason", "confident"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": ["summary", "operations"],
+  "additionalProperties": false
+}

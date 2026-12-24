@@ -1,0 +1,19 @@
+{
+  "type": "object",
+  "properties": {
+    "nameWords": { "type": "array", "items": { "type": "string", "maxLength": 40 }, "maxItems": 5 },
+    "kinds": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": ["pdf", "image", "screenshot", "document", "spreadsheet", "presentation", "archive", "installer", "audio", "video", "folder"]
+      }
+    },
+    "from": { "type": "string", "maxLength": 10 },
+    "to": { "type": "string", "maxLength": 10 },
+    "contentWords": { "type": "array", "items": { "type": "string", "maxLength": 40 }, "maxItems": 5 },
+    "summary": { "type": "string", "maxLength": 120 }
+  },
+  "required": ["nameWords", "kinds", "from", "to", "contentWords", "summary"],
+  "additionalProperties": false
+}

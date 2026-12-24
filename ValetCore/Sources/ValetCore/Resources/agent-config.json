@@ -1,0 +1,18 @@
+{
+  "isolationArguments": ["--restricted", "--safe-mode", "--strict-mcp-config", "--disable-slash-commands"],
+  "tiers": {
+    "sort": { "model": "claude-haiku-5-5", "effort": "low" },
+    "search": { "model": "claude-haiku-5-5", "effort": "low" },
+    "brief": { "model": "claude-sonnet-5-5", "effort": "low" },
+    "review": { "model": "claude-sonnet-5-5", "effort": "low" },
+    "tidy": { "model": "claude-sonnet-5-5", "effort": "low" },
+    "rename": { "model": "claude-haiku-5-5", "effort": "low" },
+    "idea": { "model": "claude-sonnet-5-5", "effort": "medium" },
+    "thinkHarder": { "model": "claude-opus-5-5", "effort": "medium" },
+    "nudge": { "model": "claude-haiku-5-5", "effort": "low" },
+    "meetingPack": { "model": "claude-sonnet-5-5", "effort": "low" },
+    "followUps": { "model": "claude-sonnet-5-5", "effort": "low" },
+    "overnight": { "model": "claude-sonnet-5-5", "effort": "medium" },
+    "work": { "model": "claude-sonnet-5-5", "effort": "medium" }
+  }
+}

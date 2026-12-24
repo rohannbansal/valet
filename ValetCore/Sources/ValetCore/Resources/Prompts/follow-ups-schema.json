@@ -1,0 +1,22 @@
+{
+  "type": "object",
+  "properties": {
+    "items": {
+      "type": "array",
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "properties": {
+          "kind": { "type": "string", "enum": ["task", "mine", "theirs"] },
+          "title": { "type": "string", "maxLength": 120 },
+          "who": { "type": "string", "maxLength": 80 },
+          "due": { "type": "string" }
+        },
+        "required": ["kind", "title", "who", "due"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": ["items"],
+  "additionalProperties": false
+}

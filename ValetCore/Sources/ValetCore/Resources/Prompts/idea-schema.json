@@ -1,0 +1,10 @@
+{
+  "type": "object",
+  "properties": {
+    "summary": { "type": "string", "maxLength": 600 },
+    "steps": { "type": "array", "maxItems": 8, "items": { "type": "string", "maxLength": 160 } },
+    "questions": { "type": "array", "maxItems": 5, "items": { "type": "string", "maxLength": 200 } }
+  },
+  "required": ["summary", "steps", "questions"],
+  "additionalProperties": false
+}

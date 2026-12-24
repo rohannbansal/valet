@@ -1,0 +1,62 @@
+{
+  "type": "object",
+  "properties": {
+    "opener": { "type": "string", "maxLength": 200 },
+    "lead": {
+      "type": "object",
+      "properties": {
+        "kind": { "type": "string", "enum": ["todo", "idea", "none"] },
+        "ref": { "type": "integer" },
+        "title": { "type": "string", "maxLength": 120 },
+        "detail": { "type": "string", "maxLength": 400 },
+        "offer": { "type": "string", "maxLength": 160 },
+        "offerKind": { "type": "string", "enum": ["task", "idea", "none"] },
+        "offerTitle": { "type": "string", "maxLength": 120 }
+      },
+      "required": ["kind", "ref", "title", "detail", "offer", "offerKind", "offerTitle"],
+      "additionalProperties": false
+    },
+    "todos": {
+      "type": "array",
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "integer" },
+          "note": { "type": "string", "maxLength": 160 }
+        },
+        "required": ["id", "note"],
+        "additionalProperties": false
+      }
+    },
+    "promises": {
+      "type": "array",
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "integer" },
+          "note": { "type": "string", "maxLength": 160 }
+        },
+        "required": ["id", "note"],
+        "additionalProperties": false
+      }
+    },
+    "updates": {
+      "type": "array",
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "properties": {
+          "key": { "type": "string", "maxLength": 300 },
+          "title": { "type": "string", "maxLength": 120 },
+          "detail": { "type": "string", "maxLength": 200 }
+        },
+        "required": ["key", "title", "detail"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": ["opener", "lead", "todos", "promises", "updates"],
+  "additionalProperties": false
+}

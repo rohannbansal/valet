@@ -1,0 +1,15 @@
+{
+  "type": "object",
+  "properties": {
+    "kind": { "type": "string", "enum": ["task", "idea", "search", "memory", "promise"] },
+    "title": { "type": "string", "maxLength": 120 },
+    "due": { "type": "string", "maxLength": 10 },
+    "notes": { "type": "string", "maxLength": 1000 },
+    "memoryText": { "type": "string", "maxLength": 300 },
+    "category": { "type": "string", "enum": ["files", "work", "rhythm", "valet"] },
+    "direction": { "type": "string", "enum": ["mine", "theirs", "none"] },
+    "who": { "type": "string", "maxLength": 80 }
+  },
+  "required": ["kind", "title", "due", "notes", "memoryText", "category", "direction", "who"],
+  "additionalProperties": false
+}

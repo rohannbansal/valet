@@ -1,0 +1,133 @@
+name: Valet
+options:
+  bundleIdPrefix: io.github.rohannbansal
+  deploymentTarget:
+    macOS: "26.0"
+  createIntermediateGroups: true
+packages:
+  ValetCore:
+    path: ValetCore
+  Sparkle:
+    url: https://github.com/sparkle-project/Sparkle
+    exactVersion: 2.11.1
+configFiles:
+  Debug: Config/Signing.xcconfig
+  Release: Config/Signing.xcconfig
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    MACOSX_DEPLOYMENT_TARGET: "26.0"
+    # Identity: VALET_BUNDLE_ID and VALET_APP_GROUP come from Config/Signing.xcconfig (team and prefix live only
+    # there). scripts/build-adhoc.sh overrides them to build a separate copy that shares nothing with this one.
+    VALET_DISPLAY_NAME: Valet
+    VALET_URL_SCHEME: valet
+    # Where the widget and the app meet when the App Group is not available (relative to the home folder).
+    VALET_WIDGET_FOLDER: Library/Application Support/Valet/widget
+    # Updates (Sparkle): the feed lives in the public repo; scripts/build-adhoc.sh can point a test copy elsewhere.
+    # The version and build number: Sparkle compares the build number, so every release raises it.
+    VALET_FEED_URL: https://raw.githubusercontent.com/rohannbansal/valet/main/appcast.xml
+    VALET_VERSION: "0.1.0"
+    VALET_BUILD: "1"
+targets:
+  Valet:
+    type: application
+    platform: macOS
+    deploymentTarget: "26.0"
+    sources:
+      - path: Valet
+    dependencies:
+      - package: ValetCore
+        product: ValetCore
+      - package: Sparkle
+        product: Sparkle
+      - target: ValetWidgets
+        embed: true
+    info:
+      path: Valet/Info.plist
+      properties:
+        CFBundleName: Valet
+        CFBundleDisplayName: $(VALET_DISPLAY_NAME)
+        ValetAppGroup: $(VALET_APP_GROUP)
+        ValetWidgetFolder: $(VALET_WIDGET_FOLDER)
+        CFBundleIconName: AppIcon
+        CFBundleIdentifier: $(PRODUCT_BUNDLE_IDENTIFIER)
+        CFBundleExecutable: $(EXECUTABLE_NAME)
+        CFBundlePackageType: APPL
+        CFBundleShortVersionString: $(VALET_VERSION)
+        CFBundleVersion: $(VALET_BUILD)
+        LSMinimumSystemVersion: $(MACOSX_DEPLOYMENT_TARGET)
+        LSUIElement: true
+        SUFeedURL: $(VALET_FEED_URL)
+        SUPublicEDKey: 9l1uWWMmTacq6nViPFf19cCvA9YafMlgbDe5oL9HOmI=
+        SUEnableAutomaticChecks: true
+        SUAutomaticallyUpdate: true
+        SUScheduledCheckInterval: 86400
+        SUVerifyUpdateBeforeExtraction: true
+        NSAppleEventsUsageDescription: Valet opens Terminal so you can see the command it runs.
+        NSCalendarsFullAccessUsageDescription: Valet reads your calendar to prepare a short pack before each meeting. It never changes your calendar.
+        NSServices:
+          - NSMenuItem: { default: Add to Valet as a To-Do }
+            NSMessage: addToDo
+            NSPortName: Valet
+            NSSendTypes: [NSStringPboardType, public.utf8-plain-text]
+            NSRequiredContext: {}
+          - NSMenuItem: { default: Send to Valet }
+            NSMessage: sendToValet
+            NSPortName: Valet
+            NSSendTypes: [NSStringPboardType, public.utf8-plain-text]
+            NSRequiredContext: {}
+        CFBundleURLTypes:
+          - CFBundleURLName: $(VALET_BUNDLE_ID)
+            CFBundleURLSchemes:
+              - $(VALET_URL_SCHEME)
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(VALET_BUNDLE_ID)
+        PRODUCT_NAME: Valet
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        CODE_SIGN_STYLE: Automatic
+        CODE_SIGN_ENTITLEMENTS: Valet/Valet.entitlements
+        ENABLE_HARDENED_RUNTIME: NO
+        GENERATE_INFOPLIST_FILE: NO
+  ValetWidgets:
+    type: app-extension
+    platform: macOS
+    deploymentTarget: "26.0"
+    sources:
+      - path: ValetWidgets
+      - path: Valet/Calendar+Valet.swift
+    dependencies:
+      - package: ValetCore
+        product: ValetCore
+    info:
+      path: ValetWidgets/Info.plist
+      properties:
+        CFBundleName: Valet Widgets
+        CFBundleDisplayName: $(VALET_DISPLAY_NAME)
+        ValetAppGroup: $(VALET_APP_GROUP)
+        ValetWidgetFolder: $(VALET_WIDGET_FOLDER)
+        ValetURLScheme: $(VALET_URL_SCHEME)
+        CFBundleIdentifier: $(PRODUCT_BUNDLE_IDENTIFIER)
+        CFBundleExecutable: $(EXECUTABLE_NAME)
+        CFBundlePackageType: XPC!
+        CFBundleShortVersionString: $(VALET_VERSION)
+        CFBundleVersion: $(VALET_BUILD)
+        LSMinimumSystemVersion: $(MACOSX_DEPLOYMENT_TARGET)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(VALET_BUNDLE_ID).widgets
+        PRODUCT_NAME: ValetWidgets
+        CODE_SIGN_STYLE: Automatic
+        CODE_SIGN_ENTITLEMENTS: ValetWidgets/ValetWidgets.entitlements
+        ENABLE_HARDENED_RUNTIME: NO
+        GENERATE_INFOPLIST_FILE: NO
+        SKIP_INSTALL: YES
+schemes:
+  Valet:
+    build:
+      targets:
+        Valet: all
+    run:
+      config: Debug

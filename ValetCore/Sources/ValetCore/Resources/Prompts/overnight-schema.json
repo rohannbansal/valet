@@ -1,0 +1,10 @@
+{
+  "type": "object",
+  "properties": {
+    "summary": { "type": "string", "maxLength": 300 },
+    "body": { "type": "string", "maxLength": 12000 },
+    "nextSteps": { "type": "array", "maxItems": 5, "items": { "type": "string", "maxLength": 120 } }
+  },
+  "required": ["summary", "body", "nextSteps"],
+  "additionalProperties": false
+}
