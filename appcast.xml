@@ -7,7 +7,7 @@
     <language>en</language>
     <item>
       <title>Version 0.1.0</title>
-      <pubDate>Thu, 24 Dec 2026 23:31:47 +0000</pubDate>
+      <pubDate>Fri, 25 Dec 2026 06:43:48 +0000</pubDate>
       <sparkle:version>1</sparkle:version>
       <sparkle:shortVersionString>0.1.0</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
@@ -39,7 +39,7 @@
 <h3>Licence</h3>
 <p>MIT.</p>
       ]]></description>
-      <enclosure url="https://github.com/rohannbansal/valet/releases/download/v0.1.0/Valet-0.1.0.dmg" type="application/octet-stream" sparkle:edSignature="oAKhsHyeD6W6lg0rns4k38H+rlwbF+lmLbbi4v1t+S4Rjg9v6nMWjpMC3zWTg0qRHDwSgI4t3KXstpbTxMIkDg==" length="20746013"/>
+      <enclosure url="https://github.com/rohannbansal/valet/releases/download/v0.1.0/Valet-0.1.0.dmg" type="application/octet-stream" sparkle:edSignature="06RzPzyDOgCkmBKIwTsZBsUv2Ow2ByWhwJjLL9i4tVdbfli2muooauGvLQ6xh0sSMcGDs/8CKb+pizZxwy7HCQ==" length="20544410"/>
     </item>
   </channel>
 </rss>
