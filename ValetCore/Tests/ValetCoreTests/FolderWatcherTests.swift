@@ -83,11 +83,16 @@ import Testing
             let calls = Calls()
             // A long quiet period, so a test run under heavy parallel load cannot reach it before `stop()`.
             let watcher = FolderWatcher(folders: [root], quietPeriod: .seconds(3)) { calls.record($0) }
+            let clock = ContinuousClock()
+            let touched = clock.now
             try touch(root.appending(path: "a.txt"))
             try await Task.sleep(for: .milliseconds(150))
             watcher.stop()
+            // On a starved CI runner the 150 ms sleep has been seen to last past the quiet period, so the call was
+            // legitimately due before `stop()`. Only judge the runs where stop came well inside the quiet period.
+            let stoppedInTime = touched.duration(to: clock.now) < .milliseconds(2500)
             try await Task.sleep(for: .milliseconds(3500))
-            #expect(calls.count == 0)
+            if stoppedInTime { #expect(calls.count == 0) }
         }
     }
 
