@@ -9,22 +9,22 @@ A Mac menu bar assistant that runs on your own Claude Code and stays on your Mac
 
 Valet gets to know your work over time. It tidies your folders, keeps your tasks and ideas, finds files and writes a short brief each morning. It has no account and no server. It drives the Claude Code you already have, so it uses your own Claude plan.
 
-[See every feature in the demo page](demo/index.html).
+[See every feature in the demo page](https://rohannbansal.github.io/valet/demo/).
 
 ## What it does
 
-- **Ask box and quick capture.** Press ⌥V and type a task, an idea, a file to find or "remember that...". Services entries in other apps capture selected text. [Demo](demo/index.html#ask-box)
-- **Today and the morning brief.** A short brief from your local data: top to-dos, one push for your work, updates. A day wrap in the evening. [Demo](demo/index.html#today)
-- **Tasks, promises and Documents.** To-dos, what you promised and what is owed to you, and expiry dates with reminders. [Demo](demo/index.html#tasks)
-- **Ideas.** Valet thinks about each idea in the background and gives a summary, a draft plan and open questions. [Demo](demo/index.html#ideas)
-- **Overnight and Work (experimental).** Writing jobs that run while you sleep. Small code changes in a git project, on their own branch, for you to review. [Demo](demo/index.html#overnight)
-- **Tidy and Free up space.** Valet tidies the top level of folders you allow. Every change is journalled and can be undone. It also finds exact copies and large files. [Demo](demo/index.html#tidy)
-- **Memory, Activity and history search.** See what Valet knows about you, what it did, and search all of it. [Demo](demo/index.html#memory)
-- **Meeting packs.** A short pack before each meeting, and proposed follow-ups after. Reads your Calendar, read-only. [Demo](demo/index.html#meeting-packs)
-- **Widgets.** Today, Ideas and Day wrap on the desktop and in Notification Centre. [Demo](demo/index.html#widgets)
-- **Shortcuts and Siri.** Add a to-do, read the brief, see what is due, tick a to-do, search history. [Demo](demo/index.html#shortcuts)
-- **Focus.** Add Valet's filter to a Focus and it holds its notices. [Demo](demo/index.html#focus)
-- **Trust modes.** Ask first, Use judgement or Hands off. Deleting always means the Trash. [Demo](demo/index.html#start)
+- **Ask box and quick capture.** Press ⌥V and type a task, an idea, a file to find or "remember that...". Services entries in other apps capture selected text. [Demo](https://rohannbansal.github.io/valet/demo/#ask-box)
+- **Today and the morning brief.** A short brief from your local data: top to-dos, one push for your work, updates. A day wrap in the evening. [Demo](https://rohannbansal.github.io/valet/demo/#today)
+- **Tasks, promises and Documents.** To-dos, what you promised and what is owed to you, and expiry dates with reminders. [Demo](https://rohannbansal.github.io/valet/demo/#tasks)
+- **Ideas.** Valet thinks about each idea in the background and gives a summary, a draft plan and open questions. [Demo](https://rohannbansal.github.io/valet/demo/#ideas)
+- **Overnight and Work (experimental).** Writing jobs that run while you sleep. Small code changes in a git project, on their own branch, for you to review. [Demo](https://rohannbansal.github.io/valet/demo/#overnight)
+- **Tidy and Free up space.** Valet tidies the top level of folders you allow. Every change is journalled and can be undone. It also finds exact copies and large files. [Demo](https://rohannbansal.github.io/valet/demo/#tidy)
+- **Memory, Activity and history search.** See what Valet knows about you, what it did, and search all of it. [Demo](https://rohannbansal.github.io/valet/demo/#memory)
+- **Meeting packs.** A short pack before each meeting, and proposed follow-ups after. Reads your Calendar, read-only. [Demo](https://rohannbansal.github.io/valet/demo/#meeting-packs)
+- **Widgets.** Today, Ideas and Day wrap on the desktop and in Notification Centre. [Demo](https://rohannbansal.github.io/valet/demo/#widgets)
+- **Shortcuts and Siri.** Add a to-do, read the brief, see what is due, tick a to-do, search history. [Demo](https://rohannbansal.github.io/valet/demo/#shortcuts)
+- **Focus.** Add Valet's filter to a Focus and it holds its notices. [Demo](https://rohannbansal.github.io/valet/demo/#focus)
+- **Trust modes.** Ask first, Use judgement or Hands off. Deleting always means the Trash. [Demo](https://rohannbansal.github.io/valet/demo/#start)
 
 ## Requirements
 
