@@ -409,22 +409,22 @@ import Testing
     @Test func syncDoesNotWaitOnAPackRun() async throws {
         source.events = [F.event("a", start: 11)]
         let calendarBox = source
-        let syncDone = Mutex(false)
+        let syncDone = SyncFlag()  // a class, so the Task below can capture it on older compilers too
         let subjectBox = Mutex<MeetingMaker?>(nil)
         let fake = FakeRunner { spec in
             calendarBox.events = []
             let subject = subjectBox.withLock { $0 }!
-            let sync = Task { await subject.syncToday(); syncDone.withLock { $0 = true } }
+            let sync = Task { await subject.syncToday(); syncDone.done.withLock { $0 = true } }
             // Claude is slow; the calendar read must not wait for it.
-            for _ in 0..<40 where !syncDone.withLock({ $0 }) { try await Task.sleep(for: .milliseconds(25)) }
-            if !syncDone.withLock({ $0 }) { sync.cancel() }
+            for _ in 0..<40 where !syncDone.done.withLock({ $0 }) { try await Task.sleep(for: .milliseconds(25)) }
+            if !syncDone.done.withLock({ $0 }) { sync.cancel() }
             return Self.packs(for: spec)
         }
         let subject = maker(fake)
         subjectBox.withLock { $0 = subject }
         // The hidden row got no pack, so it is not counted.
         #expect(await subject.runIfDue() == .written(0))
-        #expect(syncDone.withLock { $0 })
+        #expect(syncDone.done.withLock { $0 })
         #expect(try store.today(F.day).isEmpty)
         let packed = try await database.queue.read { try Int.fetchOne($0, sql: "SELECT count(*) FROM meeting WHERE pack IS NOT NULL") }
         #expect(packed == 0)
@@ -624,4 +624,10 @@ import Testing
         #expect(rows.count == 1)
         #expect(rows[0] == (id, "2027-01-16", "ready"))
     }
+}
+
+/// A sendable flag held by reference: a local `Mutex` captured by a `Task` inside an escaping closure trips
+/// "passing closure as a 'sending' parameter" on Swift 6.2 compilers.
+private final class SyncFlag: Sendable {
+    let done = Mutex(false)
 }
